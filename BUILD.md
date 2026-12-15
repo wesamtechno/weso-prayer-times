@@ -1,6 +1,6 @@
 # Building «مواقيت الصلاة»
 
-This is the source of version 2.8 (version code 15, package `com.weso.salat`).
+This is the source of version 2.9 (version code 16, package `com.weso.salat`).
 It has no Gradle project: it builds directly with the Android SDK tools. That keeps the
 app small and the build readable, and it is what every release so far has used.
 
@@ -25,13 +25,13 @@ Then, from the folder holding this file:
 
 ```sh
 # 1. compile the resources
-$BT/aapt2 compile --dir res -o build/res.zip
 mkdir -p build/gen build/classes build/dex
+$BT/aapt2 compile --dir res -o build/res.zip
 $BT/aapt2 link -o build/base.apk -I $PLAT \
   --manifest AndroidManifest.xml -R build/res.zip -A assets \
   --java build/gen --auto-add-overlay \
   --min-sdk-version 23 --target-sdk-version 33 \
-  --version-code 15 --version-name 2.8
+  --version-code 16 --version-name 2.9
 
 # 2. compile the java sources (R.java comes from the link above)
 $JAVA_HOME/bin/javac -encoding UTF-8 --release 8 -classpath $PLAT \
@@ -55,6 +55,8 @@ $BT/apksigner sign --ks /path/to/your.keystore --ks-key-alias salat \
   --out build/salat.apk build/aligned.apk
 ```
 
+The result is about 7.35 MB. Most of it is the three adhan recordings in `res/raw`.
+
 ## The signing key
 
 The release keystore is **not** in this archive and never will be. Android only installs
@@ -74,4 +76,4 @@ $BT/apksigner verify --print-certs build/salat.apk
 ```
 
 If you fork this and sign with your own key, the result will not install over the
-published app; it installs only as a separate app with the same package name removed first.
+published app; it installs only as a separate app after the published one is removed.
