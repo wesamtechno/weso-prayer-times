@@ -1,0 +1,41 @@
+ADHAN RECORDINGS — SOURCES AND LICENCES
+
+1) Makkah — الحرم المكي  (adhan_makkah.mp3, 3:47)
+   Masjid al-Haram, Makkah. Isha adhan, 14 October 2010.
+   Muezzin: Sheikh Ali Ahmed Mulla, muezzin of the Grand Mosque.
+   Source: https://archive.org/details/IshaAzan14thOct2010ByAliAhmedMullah
+   Licence: Creative Commons Attribution 3.0 (CC BY 3.0)
+   https://creativecommons.org/licenses/by/3.0/
+   Attribution: the recording was uploaded to the Internet Archive by
+   "forrecordings@yahoo.com". The licence requires this credit to stay with the file.
+   Changes: audio taken from the item's video, mono, low rumble filtered, head and
+   tail silence trimmed, loudness normalised to -16 LUFS.
+
+2) Kuwait — الكويت  (adhan_kuwait.mp3, 3:02)
+   Fajr adhan, the form that includes «الصلاة خير من النوم».
+   Muezzin: Sheikh Mishary Rashid Al-Afasy.
+   Source: https://archive.org/details/adhan.notifications
+   (file Mishary_Rashid_al_Afasy_Fajr_Adhan.ogg)
+   Licence: Creative Commons Public Domain Mark 1.0
+   https://creativecommons.org/publicdomain/mark/1.0/
+   Changes: mono, head and tail silence trimmed, loudness normalised to -16 LUFS.
+
+3) Egypt — مصر  (adhan_egypt.mp3, 3:34)
+   The unified adhan of Cairo Quran Radio.
+   Muezzin: Sheikh Abdulnasser Harak.
+   Source: https://archive.org/details/adhan-from-egypt-abdulnasser-harak
+   Licence: Creative Commons Public Domain Mark 1.0
+   https://creativecommons.org/publicdomain/mark/1.0/
+   Changes: mono, head and tail silence trimmed, loudness normalised to -16 LUFS.
+
+Note on the two Public Domain Mark items: the mark says "no known copyright" and is
+applied by the uploader, not by the rights holder, so it is weaker assurance than CC BY.
+
+FONTS
+   Amiri and Amiri Quran — SIL Open Font License 1.1
+   Reem Kufi — SIL Open Font License 1.1
+   Noto Naskh Arabic — SIL Open Font License 1.1
+
+TEXT
+   Quran text: Tanzil.net, Madinah mushaf page division.
+   Adhkar: Hisn al-Muslim.

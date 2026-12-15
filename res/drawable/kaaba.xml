@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- marble base -->
+    <path
+        android:fillColor="#2C4A40"
+        android:pathData="M2,26.4 L30,26.4 L30,29.6 L2,29.6 Z" />
+    <!-- the cube -->
+    <path
+        android:fillColor="#0B0B0C"
+        android:strokeColor="#D9B45A"
+        android:strokeWidth="1.1"
+        android:pathData="M6.5,5.4 L25.5,5.4 L25.5,26.4 L6.5,26.4 Z" />
+    <!-- the kiswah belt -->
+    <path
+        android:fillColor="#D9B45A"
+        android:pathData="M6.9,10.4 L25.1,10.4 L25.1,12.6 L6.9,12.6 Z" />
+    <path
+        android:fillColor="#E9CE8C"
+        android:pathData="M6.9,13.2 L25.1,13.2 L25.1,13.7 L6.9,13.7 Z" />
+    <!-- the door -->
+    <path
+        android:fillColor="#D9B45A"
+        android:pathData="M17.4,16.4 L21.6,16.4 L21.6,26.4 L17.4,26.4 Z" />
+    <!-- roof edge -->
+    <path
+        android:fillColor="#E9CE8C"
+        android:pathData="M6.5,5.4 L25.5,5.4 L25.5,6.4 L6.5,6.4 Z" />
+</vector>

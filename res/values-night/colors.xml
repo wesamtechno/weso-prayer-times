@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#050908</color>
+    <color name="card">#0A1512</color>
+    <color name="cardStroke">#1B3A31</color>
+    <color name="chip">#10221C</color>
+    <color name="primary">#3ED9A8</color>
+    <color name="accent">#D9B45A</color>
+    <color name="text">#EDF6F2</color>
+    <color name="textSecondary">#9CB4AB</color>
+    <color name="warn">#F3C169</color>
+    <color name="warnBg">#231A09</color>
+    <color name="compassRing">#24443B</color>
+    <color name="compassFace">#07110E</color>
+    <color name="stopBg">#7E1F1B</color>
+    <color name="stopText">#FFEDEA</color>
+    <color name="icon_bg">#05120E</color>
+</resources>
