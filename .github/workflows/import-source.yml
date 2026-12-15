@@ -1,0 +1,97 @@
+name: import-source
+
+on:
+  push:
+    paths:
+      - .github/workflows/import-source.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      SRC_URL: https://drive.google.com/uc?export=download&id=1kqECFxCScWyfwje1gOKe4thvN8WeiwqE
+      APK_ID: 1oui17es3O6A51g-yVcx2hmgXHVNagFxT
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the 2.9 source archive and unpack it
+        run: |
+          set -euo pipefail
+          curl -sSL -o /tmp/src.zip "$SRC_URL"
+          echo "c35fe95766716a9ade3c5a0281c61562ac88f1a2afb8bfe77206d02e0b6163d6  /tmp/src.zip" | sha256sum -c -
+          unzip -qo /tmp/src.zip -d /tmp/src
+          cp -a /tmp/src/. .
+          git checkout -- README.md LICENSE .gitignore index.html
+
+      - name: Commit the source
+        run: |
+          set -euo pipefail
+          git config user.name "wesamtechno"
+          git config user.email "wesamtechno@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Update the source to 2.9"
+            git push
+          fi
+
+      - name: Download the APK
+        run: |
+          set -uo pipefail
+          want="ad7290f0021ed65a03803c4b61cafffd8f416a8ba1d284f358a3292891a6f199"
+          ok=0
+          for u in "https://drive.usercontent.google.com/download?id=$APK_ID&export=download&confirm=t" "https://drive.google.com/uc?export=download&id=$APK_ID&confirm=t"; do
+            curl -sSL -o /tmp/app.apk "$u" || continue
+            if head -c 200 /tmp/app.apk | grep -qi '<!DOCTYPE'; then echo "got an HTML page, trying the next form"; continue; fi
+            got=$(sha256sum /tmp/app.apk | cut -d' ' -f1)
+            echo "downloaded bytes: $(stat -c%s /tmp/app.apk)"
+            if [ "$got" = "$want" ]; then ok=1; break; fi
+            echo "checksum mismatch"
+          done
+          [ "$ok" = "1" ] || { echo "could not fetch the APK"; exit 1; }
+          echo "checksum matches the 2.9 build"
+
+      - name: Publish the 2.9 release with the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > /tmp/notes.md <<'NOTES'
+          ## 2.9
+
+          - **New app icon**, including the adaptive icon on Android 8 and newer and the themed (monochrome) icon.
+          - Everything below from 2.8.
+
+          ### 2.8
+
+          - **Quran page:** long-press an ayah for a sheet to select it, copy it, share it or save it, and pick a range with its reference.
+          - **Bookmark star** now follows the ayah you are on.
+          - **Mihrab screen:** the arch sits correctly at every screen width, the rows are tighter, and the adhan stop card is an overlay at the bottom instead of pushing the layout.
+          - **One notification card** for everything prayer-related (the reminder before, the adhan, the after-prayer adhkar) with a single stop button.
+          - **Home screen widgets:** 2x1 with the next prayer and a clock, 4x1 wide, and 4x2 with the five times, plus an adhkar widget (morning and evening, tap to move to the next).
+          - **Sleep and wake notifications** no longer collide with prayer reminders.
+
+          ### Install
+          Download `salat-prayer-times-2.9.apk` below, open it, allow installing from your browser once, then install.
+
+          For automatic updates, add this repository to [Obtainium](https://github.com/ImranR98/Obtainium).
+
+          ### بالعربي
+          - **أيقونة جديدة للتطبيق**، ومعاها الأيقونة التكيفية على أندرويد 8 وأحدث والأيقونة الأحادية (ثيمات).
+          - وكل اللي في 2.8 تحت.
+
+          ### 2.8 بالعربي
+          - صفحة القرآن: اضغط مطولًا على الآية تفتح لك ورقة فيها تحديد ونسخ ومشاركة وحفظ، وتقدر تحدد نطاق آيات مع مرجعه.
+          - النجمة بقت تتابع الآية اللي انت واقف عليها.
+          - شاشة المحراب: القوس مظبوط على كل عرض، والصفوف أضيق، وكارت إيقاف الأذان بقى فوق الشاشة بدل ما يزق التصميم.
+          - كارت إشعار واحد لكل حاجة تخص الصلاة (تنبيه قبل، أذان، أذكار بعد الصلاة) بزرار إيقاف واحد.
+          - ودجتس: 2×1 فيها الصلاة الجاية والساعة، و4×1 عريضة، و4×2 فيها الخمس أوقات، وودجت أذكار (صباح ومساء، اضغط تنقل للي بعده).
+          - إشعارات النوم والاستيقاظ مبقاش بينها وبين تنبيهات الصلاة تعارض.
+
+          التحديث بيتثبت فوق أي نسخة قبل كده من غير ما تفقد إعداداتك، لأنه بنفس مفتاح التوقيع.
+          NOTES
+          gh release create v2.9 /tmp/app.apk --title "2.9" --notes-file /tmp/notes.md
