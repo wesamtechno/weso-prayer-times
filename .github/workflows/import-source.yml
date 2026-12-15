@@ -1,0 +1,71 @@
+name: import-source
+
+on:
+  push:
+    paths:
+      - .github/workflows/import-source.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the source archive and unpack it
+        run: |
+          set -euo pipefail
+          curl -sSL -o /tmp/src.zip "https://drive.google.com/uc?export=download&id=1MQyiqAgVeSNbKmdoJgO0g3HYhjrPXnOG"
+          echo "bf36ead9c940a28e54f4f787999adae374eee0ab8b180f7491d65d1fc8b9a5f2  /tmp/src.zip" | sha256sum -c -
+          unzip -qo /tmp/src.zip -d /tmp/src
+          cp -a /tmp/src/. .
+          git checkout -- README.md LICENSE .gitignore
+
+      - name: Commit the source
+        run: |
+          set -euo pipefail
+          git config user.name "wesamtechno"
+          git config user.email "wesamtechno@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Add the app source for 2.8"
+            git push
+          fi
+
+      - name: Publish the 2.8 release with the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -sSL -o /tmp/salat-prayer-times-2.8.apk "https://drive.google.com/uc?export=download&id=1yoIeGTHNGgRjaPIT4l8L3GNRvo7RVtOo"
+          echo "31dbb6f29dd4445e246a4976a1969b7e0268b313eba31bfb088ac29db8a256ba  /tmp/salat-prayer-times-2.8.apk" | sha256sum -c -
+          cat > /tmp/notes.md <<'NOTES'
+          ## 2.8
+
+          - **Quran page:** long-press an ayah for a sheet to select it, copy it, share it or save it, and pick a range with its reference.
+          - **Bookmark star** now follows the ayah you are on.
+          - **Mihrab screen:** the arch sits correctly at every screen width, the rows are tighter, and the adhan stop card is an overlay at the bottom instead of pushing the layout.
+          - **One notification card** for everything prayer-related (the reminder before, the adhan, the after-prayer adhkar) with a single stop button.
+          - **New home screen widgets:** 2x1 with the next prayer and a clock, 4x1 wide, and 4x2 with the five times, plus an adhkar widget (morning and evening, tap to move to the next).
+          - **Sleep and wake notifications** no longer collide with prayer reminders.
+
+          ### Install
+          Download `salat-prayer-times-2.8.apk` below, open it, allow installing from your browser once, then install.
+
+          For automatic updates, add this repository to [Obtainium](https://github.com/ImranR98/Obtainium).
+
+          ### بالعربي
+          - صفحة القرآن: اضغط مطولًا على الآية تفتح لك ورقة فيها تحديد ونسخ ومشاركة وحفظ، وتقدر تحدد نطاق آيات مع مرجعه.
+          - النجمة بقت تتابع الآية اللي انت واقف عليها.
+          - شاشة المحراب: القوس مظبوط على كل عرض، والصفوف أضيق، وكارت إيقاف الأذان بقى فوق الشاشة بدل ما يزق التصميم.
+          - كارت إشعار واحد لكل حاجة تخص الصلاة (تنبيه قبل، أذان، أذكار بعد الصلاة) بزرار إيقاف واحد.
+          - ودجتس جديدة: 2×1 فيها الصلاة الجاية والساعة، و4×1 عريضة، و4×2 فيها الخمس أوقات، وودجت أذكار (صباح ومساء، اضغط تنقل للي بعده).
+          - إشعارات النوم والاستيقاظ مبقاش بينها وبين تنبيهات الصلاة تعارض.
+
+          التحديث بيتثبت فوق 2.7 من غير ما تفقد إعداداتك، لأنه بنفس مفتاح التوقيع.
+          NOTES
+          gh release create v2.8 /tmp/salat-prayer-times-2.8.apk --title "2.8" --notes-file /tmp/notes.md
