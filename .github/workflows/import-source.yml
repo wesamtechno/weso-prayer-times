@@ -1,9 +1,7 @@
 name: import-source
 
 on:
-  push:
-    paths:
-      - .github/workflows/import-source.yml
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -11,13 +9,16 @@ permissions:
 jobs:
   import:
     runs-on: ubuntu-latest
+    env:
+      SRC_URL: https://drive.google.com/uc?export=download&id=1MQyiqAgVeSNbKmdoJgO0g3HYhjrPXnOG
+      APK_URL: https://drive.google.com/uc?export=download&id=1yoIeGTHNGgRjaPIT4l8L3GNRvo7RVtOo
     steps:
       - uses: actions/checkout@v4
 
       - name: Fetch the source archive and unpack it
         run: |
           set -euo pipefail
-          curl -sSL -o /tmp/src.zip "https://drive.google.com/uc?export=download&id=1MQyiqAgVeSNbKmdoJgO0g3HYhjrPXnOG"
+          curl -sSL -o /tmp/src.zip "$SRC_URL"
           echo "bf36ead9c940a28e54f4f787999adae374eee0ab8b180f7491d65d1fc8b9a5f2  /tmp/src.zip" | sha256sum -c -
           unzip -qo /tmp/src.zip -d /tmp/src
           cp -a /tmp/src/. .
@@ -41,7 +42,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          curl -sSL -o /tmp/salat-prayer-times-2.8.apk "https://drive.google.com/uc?export=download&id=1yoIeGTHNGgRjaPIT4l8L3GNRvo7RVtOo"
+          curl -sSL -o /tmp/salat-prayer-times-2.8.apk "$APK_URL"
           echo "31dbb6f29dd4445e246a4976a1969b7e0268b313eba31bfb088ac29db8a256ba  /tmp/salat-prayer-times-2.8.apk" | sha256sum -c -
           cat > /tmp/notes.md <<'NOTES'
           ## 2.8
