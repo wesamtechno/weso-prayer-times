@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SRC_URL: https://drive.google.com/uc?export=download&id=1MQyiqAgVeSNbKmdoJgO0g3HYhjrPXnOG
-      APK_URL: https://drive.google.com/uc?export=download&id=1yoIeGTHNGgRjaPIT4l8L3GNRvo7RVtOo
+      APK_ID: 1yoIeGTHNGgRjaPIT4l8L3GNRvo7RVtOo
     steps:
       - uses: actions/checkout@v4
 
@@ -37,13 +37,27 @@ jobs:
             git push
           fi
 
+      - name: Download the APK
+        run: |
+          set -uo pipefail
+          want="31dbb6f29dd4445e246a4976a1969b7e0268b313eba31bfb088ac29db8a256ba"
+          ok=0
+          for u in "https://drive.usercontent.google.com/download?id=$APK_ID&export=download&confirm=t" "https://drive.google.com/uc?export=download&id=$APK_ID&confirm=t"; do
+            curl -sSL -o /tmp/app.apk "$u" || continue
+            if head -c 200 /tmp/app.apk | grep -qi '<!DOCTYPE'; then echo "got an HTML page, trying the next form"; continue; fi
+            got=$(sha256sum /tmp/app.apk | cut -d' ' -f1)
+            echo "downloaded bytes: $(stat -c%s /tmp/app.apk)"
+            if [ "$got" = "$want" ]; then ok=1; break; fi
+            echo "checksum mismatch"
+          done
+          [ "$ok" = "1" ] || { echo "could not fetch the APK"; exit 1; }
+          echo "checksum matches the published 2.8 build"
+
       - name: Publish the 2.8 release with the APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          curl -sSL -o /tmp/salat-prayer-times-2.8.apk "$APK_URL"
-          echo "31dbb6f29dd4445e246a4976a1969b7e0268b313eba31bfb088ac29db8a256ba  /tmp/salat-prayer-times-2.8.apk" | sha256sum -c -
           cat > /tmp/notes.md <<'NOTES'
           ## 2.8
 
@@ -69,4 +83,4 @@ jobs:
 
           التحديث بيتثبت فوق 2.7 من غير ما تفقد إعداداتك، لأنه بنفس مفتاح التوقيع.
           NOTES
-          gh release create v2.8 /tmp/salat-prayer-times-2.8.apk --title "2.8" --notes-file /tmp/notes.md
+          gh release create v2.8 /tmp/app.apk --title "2.8" --notes-file /tmp/notes.md
