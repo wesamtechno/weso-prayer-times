@@ -12,14 +12,14 @@ jobs:
   place:
     runs-on: ubuntu-latest
     env:
-      APK_ID: 1qeidBr6KrZpVqhB8tcNr1gJ86fp50vu-
+      APK_ID: 1KzyWzQSQXgbeHT3HhMyx4zSysnDM4qf_
     steps:
       - uses: actions/checkout@v4
 
       - name: Fetch the new APK
         run: |
           set -uo pipefail
-          want="95fef36e18f9125d16f5fb27fa24b69d2aca698ce5fe7867f0ca48b8f11de176"
+          want="a9e3e8b480ca0e5cacea5cd80fc5cd8cfbeaaa25d3d0850aee39afd611fcb78c"
           ok=0
           for u in "https://drive.usercontent.google.com/download?id=$APK_ID&export=download&confirm=t" "https://drive.google.com/uc?export=download&id=$APK_ID&confirm=t"; do
             curl -sSL -o /tmp/app.apk "$u" || continue
@@ -37,7 +37,7 @@ jobs:
       - name: Write latest.json
         run: |
           set -euo pipefail
-          printf '%s\n' '{"versionCode": 21, "versionName": "3.4", "apk": "https://salat.weso.live/download/salat-prayer-times.apk", "sha256": "95fef36e18f9125d16f5fb27fa24b69d2aca698ce5fe7867f0ca48b8f11de176"}' > latest.json
+          printf '%s\n' '{"versionCode": 20, "versionName": "3.3", "apk": "https://salat.weso.live/download/salat-prayer-times.apk", "sha256": "a9e3e8b480ca0e5cacea5cd80fc5cd8cfbeaaa25d3d0850aee39afd611fcb78c"}' > latest.json
           cat latest.json
 
       - name: Commit
@@ -47,5 +47,5 @@ jobs:
           git config user.email "wesamtechno@users.noreply.github.com"
           git add -A
           git add -f download/salat-prayer-times.apk
-          git commit -m "Publish 3.4 for the site download"
+          git commit -m "Publish 3.3 for the site download"
           git push
