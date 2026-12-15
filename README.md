@@ -1,8 +1,12 @@
 # مواقيت الصلاة — Prayer times for Android
 
 An offline prayer-times app for Android, free and open source, published here as ongoing
-charity (صدقة جارية). No accounts, no analytics, no ads, and no network calls at runtime:
-everything the app needs is inside the APK.
+charity (صدقة جارية). No accounts, no analytics, no ads. Everything the app needs is inside
+the APK, so it works with no connection at all; the only request it makes is the update
+check you start yourself from Settings.
+
+The app itself is published at <https://salat.weso.live>, which serves the current APK and a
+small `latest.json` the app reads when it checks for a newer version.
 
 ## Install
 
@@ -16,9 +20,12 @@ Needs Android 6.0 (API 23) or newer.
 
 ## Updates
 
-New versions are published on the [releases page](../../releases), and the download button
-above always gives the latest one. The app does not update itself: install the new APK the
-same way you installed the first one, and your settings, bookmarks and marks stay as they are.
+The current build is always at <https://salat.weso.live/download/salat-prayer-times.apk>, and
+<https://salat.weso.live/latest.json> carries its version and checksum. In Settings the app
+has a row that checks that file: it makes one request, shows the newer version if there is
+one, and opens the download. It never checks on its own and installs nothing by itself: you
+install the new APK the same way you installed the first one, and your settings, bookmarks
+and marks stay as they are.
 
 ## What is in the app
 
@@ -34,9 +41,11 @@ same way you installed the first one, and your settings, bookmarks and marks sta
 
 ## Privacy
 
-The app has no accounts, no analytics, no ads, and makes no network calls at runtime.
-Location is read on the phone to compute prayer times and is never sent anywhere. Nothing
-is collected or transmitted.
+No accounts, no analytics, no ads. The app needs no connection to work: prayer times, the
+adhan, the Quran, adhkar and everything else are inside the APK. The single request it makes
+is the update check you start from Settings, which fetches `latest.json` from
+salat.weso.live and sends nothing about you. Location is read on the phone to compute
+prayer times and is never sent anywhere.
 
 ## Build from source
 
