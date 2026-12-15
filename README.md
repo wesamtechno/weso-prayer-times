@@ -14,21 +14,11 @@ everything the app needs is inside the APK.
 
 Needs Android 6.0 (API 23) or newer.
 
-## Automatic updates with Obtainium
+## Updates
 
-The app does not install updates by itself, and it should not. Play Protect now blocks
-updates of apps that were installed from outside the Play Store, and an in-app installer
-would put the app at risk of being blocked entirely. Use
-[Obtainium](https://github.com/ImranR98/Obtainium) instead: a small open-source app that
-watches GitHub releases and hands each new APK to Android's normal installer for you to
-confirm. No extra permissions, and nothing is uploaded anywhere.
-
-1. Install Obtainium from its [releases page](https://github.com/ImranR98/Obtainium/releases).
-2. Open Obtainium, tap **Add App**, and paste this repository's link:
-   `https://github.com/wesamtechno/weso-prayer-times`
-3. Tap **Add**, then install the APK it offers.
-4. From then on Obtainium checks this repository's releases and tells you when a new
-   version is out. Install it from there; your settings, bookmarks and marks stay as they are.
+New versions are published on the [releases page](../../releases), and the download button
+above always gives the latest one. The app does not update itself: install the new APK the
+same way you installed the first one, and your settings, bookmarks and marks stay as they are.
 
 ## What is in the app
 
